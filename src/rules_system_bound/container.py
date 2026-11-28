@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
@@ -25,7 +25,7 @@ class Container:
     boundary: str = "semi_permeable"  # porous, semi_permeable, sealed
 
     # Structural relationships
-    parent: Optional[Container] = None
+    parent: Container | None = None
     children: list[Container] = field(default_factory=list)
 
     # Contents - actual systems contained
@@ -46,7 +46,7 @@ class Container:
         """
         return any(existing is other for existing in self.children)
 
-    def enveloped_by(self) -> Optional[Container]:
+    def enveloped_by(self) -> Container | None:
         """Get the container that envelops this one."""
         return self.parent
 
