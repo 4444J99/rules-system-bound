@@ -43,6 +43,9 @@ rules = ContainmentRules()
 
 # Check if universe can contain system
 can_contain = universe.can_contain(system, rules)
+# -> False. Containment needs function, scale and boundary to ALL pass, and the
+#    function check is token overlap (Jaccard): "all" and "organized" share no
+#    tokens. Give both a shared token (e.g. function="organized all") to get True.
 
 # Create systems and discover interactions
 s1 = System(id="s1", function="process", purpose="does work", scale=1.0)
