@@ -6,6 +6,7 @@ be atomic, and removal/membership must use object identity.
 """
 
 import pytest
+
 from rules_system_bound.container import Container
 
 
