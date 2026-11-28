@@ -7,16 +7,15 @@ import sys
 from pathlib import Path
 
 from rules_system_bound import (
+    Config,
     Container,
     ContainmentRules,
+    IdealizationManager,
     IdealizationType,
     IdealizedForm,
-    IdealizationManager,
-    System,
     InteractionEmergence,
-    Config,
+    System,
 )
-
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 

@@ -34,15 +34,29 @@ This installs the `rules-system-bound` console command.
 ```python
 from rules_system_bound import Container, ContainmentRules, System, InteractionEmergence
 
-# Create containers
-universe = Container(id="universe", function="all", purpose="contains everything")
-system = Container(id="system", function="organized", purpose="organized function")
+# Create containers (same pair as the `rules-system-bound --json` smoke path)
+framework = Container(
+    id="framework",
+    function="govern",
+    purpose="organize bounded systems",
+    boundary="porous",
+    properties={"scale_range": (0, 100)},
+)
+bounded_system = Container(
+    id="bounded-system",
+    function="govern",
+    purpose="demonstrate nested containment",
+    boundary="semi_permeable",
+    properties={"scale": 1},
+)
 
 # Create containment rules
 rules = ContainmentRules()
 
-# Check if universe can contain system
-can_contain = universe.can_contain(system, rules)
+# Check if framework can contain bounded-system: True — the matching
+# function="govern" plus compatible scale and boundary agree with the
+# CLI's `can_contain: true` for the same pair
+can_contain = framework.can_contain(bounded_system, rules)
 
 # Create systems and discover interactions
 s1 = System(id="s1", function="process", purpose="does work", scale=1.0)
@@ -69,7 +83,7 @@ Or run the installed console command (the release path after installation):
 rules-system-bound --json
 ```
 
-The command returns `status: ok` when the containment and interaction paths are
+The command returns `status: "runnable"` when the containment and interaction paths are
 runnable. See [docs/activation-audit.md](docs/activation-audit.md) for the audit receipt
 and the exact install/test commands.
 
