@@ -282,3 +282,13 @@ class TestActivationCli:
         report = json.loads(result.stdout)
 
         assert report["status"] == "runnable"
+
+
+def test_readme_quick_start_containment_results_match_the_documented_comment():
+    """README Quick Start documents False for its pair and True with a shared token."""
+    rules = ContainmentRules()
+    universe = Container(id="universe", function="all", purpose="contains everything")
+    system = Container(id="system", function="organized", purpose="organized function")
+    assert universe.can_contain(system, rules) is False
+    shared = Container(id="universe", function="organized all", purpose="contains everything")
+    assert shared.can_contain(system, rules) is True
